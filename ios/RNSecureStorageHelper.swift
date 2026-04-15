@@ -1,7 +1,6 @@
 import Foundation
 
 class RNSecureStorageHelper {
-    let appBundleName = Bundle.main.bundleIdentifier!
     enum KeychainError: Error {
         case keyRequired
     }
@@ -9,8 +8,7 @@ class RNSecureStorageHelper {
      Store an item in keychain.
      */
     func createKeychainValue(key: String, value: String, accessible:String) -> Bool {
-        let keyData = appBundleName+"."+key
-        let tag = keyData.data(using: .utf8)!
+        let tag = key.data(using: .utf8)!
         let valData =  value.data(using: .utf8)
         let query:[String : Any] = [
             kSecClass as String: kSecClassKey,
@@ -31,8 +29,7 @@ class RNSecureStorageHelper {
      Get value from keychain by key.
      */
     func getKeychainValue(key: String) -> Data?  {
-        let keyData = appBundleName+"."+key
-        let tag = keyData.data(using: .utf8)!
+        let tag = key.data(using: .utf8)!
         
         let query: [String : Any] = [
             kSecClass as String: kSecClassKey,
@@ -54,8 +51,7 @@ class RNSecureStorageHelper {
      Check if key exist in keychain.
      */
     func keychainValueExist(key: String) -> Bool  {
-        let keyData = appBundleName+"."+key
-        let tag = keyData.data(using: .utf8)!
+        let tag = key.data(using: .utf8)!
         
         let query: [String : Any] = [
             kSecClass as String: kSecClassKey,
@@ -92,8 +88,7 @@ class RNSecureStorageHelper {
             
             for item in array! {
                 let key = item[kSecAttrApplicationTag as String]
-                let replaceKey = String(data:key as! Data, encoding: .utf8)!
-                let result = replaceKey.replacingOccurrences(of: appBundleName+".", with: "")
+                let result = String(data:key as! Data, encoding: .utf8)!
                 keys.append(result)
             }
         }
@@ -141,8 +136,7 @@ class RNSecureStorageHelper {
      Remove keychain item.
      */
     func removeKeychainValue(key: String) -> Bool {
-        let keyData = appBundleName+"."+key
-        let tag = keyData.data(using: .utf8)!
+        let tag = key.data(using: .utf8)!
         
         let query: [String : Any] = [
             kSecClass as String: kSecClassKey,
@@ -191,8 +185,7 @@ class RNSecureStorageHelper {
             
             for item in array! {
                 let key = item[kSecAttrApplicationTag as String]
-                let replaceKey = String(data:key as! Data, encoding: .utf8)!
-                let result = replaceKey.replacingOccurrences(of: appBundleName+".", with: "")
+                let result = String(data:key as! Data, encoding: .utf8)!
                 keys.append(result)
             }
         }
