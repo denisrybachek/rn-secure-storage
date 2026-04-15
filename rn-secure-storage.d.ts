@@ -63,17 +63,17 @@ declare module "rn-secure-storage" {
     /**
      * Set a value.
      */
-    setItem(key: string, value: string, options: SetOptions): Promise<string | null>;
+    set(key: string, value: string, options: SetOptions): Promise<string | null>;
 
     /**
      * Get a value from secure storage.
      */
-    getItem(key: string): Promise<string | null>;
+    get(key: string): Promise<string | null>;
 
     /**
      * Checks if a key has been set.
      */
-    exist(key: string): Promise<boolean | null>;
+    exists(key: string): Promise<boolean | null>;
 
     /**
      * Get all keys from secure storage.
@@ -93,7 +93,7 @@ declare module "rn-secure-storage" {
     /**
      * Remove a value from secure storage.
      */
-    removeItem(key: string): Promise<string | null>;
+    remove(key: string): Promise<string | null>;
 
     /**
      * Remove values from secure storage (On error will return unremoved keys)

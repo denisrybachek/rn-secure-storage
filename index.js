@@ -11,8 +11,9 @@ export const ACCESSIBLE = {
 };
 const {RNSecureStorage} = NativeModules;
 
-const set = RNSecureStorage.setItem;
-RNSecureStorage.setItem = (key, value, options = {}) => {
+const set = RNSecureStorage.set;
+
+RNSecureStorage.set = (key, value, options = {}) => {
 	if (Platform.OS === "android") {
 		return set(key, value);
 	}

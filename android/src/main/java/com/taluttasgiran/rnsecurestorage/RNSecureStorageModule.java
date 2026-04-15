@@ -63,7 +63,7 @@ public class RNSecureStorageModule extends ReactContextBaseJavaModule {
      * Set a value.
      */
     @ReactMethod
-    protected void setItem(@NonNull final String key, @NonNull final String value, @NonNull final Promise promise) {
+    protected void set(@NonNull final String key, @NonNull final String value, @NonNull final Promise promise) {
         try {
             String encryptedValue = secureStorage.encrypt(value);
             prefsStorage.storeEncryptedEntry(key, encryptedValue);
@@ -77,7 +77,7 @@ public class RNSecureStorageModule extends ReactContextBaseJavaModule {
      * Get a value from secure storage.
      */
     @ReactMethod
-    protected void getItem(@NonNull final String key, @NonNull final Promise promise) {
+    protected void get(@NonNull final String key, @NonNull final Promise promise) {
         try {
             String encryptedValue = prefsStorage.getEncryptedEntry(key);
             if (encryptedValue != null) {
@@ -94,7 +94,7 @@ public class RNSecureStorageModule extends ReactContextBaseJavaModule {
      * Checks if a key has been set.
      */
     @ReactMethod
-    public void exist(String key, Promise promise) {
+    public void exists(String key, Promise promise) {
         try {
             promise.resolve(this.prefsStorage.exist(key));
         } catch (Exception e) {
@@ -163,7 +163,7 @@ public class RNSecureStorageModule extends ReactContextBaseJavaModule {
      * Remove a value from secure storage.
      */
     @ReactMethod
-    public void removeItem(String key, Promise promise) {
+    public void remove(String key, Promise promise) {
         try {
             if (this.prefsStorage.removeEntry(key)) {
                 promise.resolve("Removed successfully");

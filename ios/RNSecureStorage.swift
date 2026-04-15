@@ -15,8 +15,8 @@ class RNSecureStorage: NSObject {
     let helper = RNSecureStorageHelper.init()
     
     
-    @objc(setItem:value:options:resolver:rejecter:)
-    func setItem(_ key:String, value:String, options:[String:Any], resolver: RCTPromiseResolveBlock, rejecter: RCTPromiseRejectBlock){
+    @objc(set:value:options:resolver:rejecter:)
+    func set(_ key:String, value:String, options:[String:Any], resolver: RCTPromiseResolveBlock, rejecter: RCTPromiseRejectBlock){
         let accessible = options["accessible"] as! String
         let status = helper.createKeychainValue(key: key, value: value, accessible: accessible)
         if status {
@@ -26,8 +26,8 @@ class RNSecureStorage: NSObject {
         }
     }
     
-    @objc(getItem:resolver:rejecter:)
-    func getItem(_ key:String, resolver: RCTPromiseResolveBlock, rejecter: RCTPromiseRejectBlock){
+    @objc(get:resolver:rejecter:)
+    func get(_ key:String, resolver: RCTPromiseResolveBlock, rejecter: RCTPromiseRejectBlock){
         let val = helper.getKeychainValue(key: key)
         if val == nil {
             rejecter("NOT_FOUND","RNSecureStorage: Key does not present", RNSecureErrors.NOT_FOUND)
@@ -37,8 +37,8 @@ class RNSecureStorage: NSObject {
         }
     }
     
-    @objc(exist:resolver:rejecter:)
-    func exist(_ key:String, resolver: RCTPromiseResolveBlock, rejecter: RCTPromiseRejectBlock){
+    @objc(exists:resolver:rejecter:)
+    func exists(_ key:String, resolver: RCTPromiseResolveBlock, rejecter: RCTPromiseRejectBlock){
         let val = helper.keychainValueExist(key: key)
         resolver(val)
     }
@@ -81,8 +81,8 @@ class RNSecureStorage: NSObject {
         }
     }
     
-    @objc(removeItem:resolver:rejecter:)
-    func removeItem(_ key:String, resolver: RCTPromiseResolveBlock, rejecter: RCTPromiseRejectBlock){
+    @objc(remove:resolver:rejecter:)
+    func remove(_ key:String, resolver: RCTPromiseResolveBlock, rejecter: RCTPromiseRejectBlock){
         let status = helper.removeKeychainValue(key: key)
         if status {
             resolver("Key removed successfully")
